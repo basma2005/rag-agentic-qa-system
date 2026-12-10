@@ -1,0 +1,1 @@
+"""Outils agentiques exposés au LLM via @tool."""

@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rag-agentic-system"
+version = "1.0.0"
+description = "Système de Question-Réponse Agentique sur documents techniques"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Votre Nom", email = "vous@example.com" }]
+
+dependencies = [
+    "langchain==0.3.7",
+    "langchain-core==0.3.15",
+    "langchain-community==0.3.5",
+    "langchain-openai==0.2.5",
+    "langchain-text-splitters==0.3.0",
+    "langgraph==0.2.34",
+    "langgraph-checkpoint==2.0.2",
+    "openai==1.52.2",
+    "tiktoken==0.8.0",
+    "faiss-cpu==1.9.0.post1",
+    "pypdf==5.1.0",
+    "fastapi==0.115.4",
+    "uvicorn[standard]==0.32.0",
+    "pydantic==2.9.2",
+    "pydantic-settings==2.6.1",
+    "httpx==0.27.2",
+    "python-dotenv==1.0.1",
+    "tenacity==9.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.3",
+    "pytest-asyncio==0.24.0",
+    "pytest-cov==6.0.0",
+    "ragas==0.2.2",
+    "datasets==3.1.0",
+    "ruff==0.7.3",
+    "mypy==1.13.0",
+]
+ui = ["streamlit==1.40.0"]
+local-embeddings = [
+    "sentence-transformers==3.3.1",
+    "torch==2.5.0",
+    "transformers==4.46.1",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_ignores = true
+ignore_missing_imports = true
